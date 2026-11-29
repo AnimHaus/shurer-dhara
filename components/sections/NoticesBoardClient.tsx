@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useCallback } from "react";
+import Image from "next/image";
 import { motion } from "framer-motion";
 
 interface Notice {
@@ -114,12 +115,16 @@ function FeedPost({
 
       {/* Image */}
       {notice.imageUrl && (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img
-          src={notice.imageUrl}
-          alt={notice.title}
-          className="w-full max-h-72 object-cover mt-1"
-        />
+        <div className="relative w-full aspect-16/9 max-h-72 overflow-hidden rounded-lg mt-1">
+          <Image
+            src={notice.imageUrl}
+            alt={notice.title}
+            fill
+            sizes="(max-width: 768px) 100vw, 600px"
+            quality={75}
+            className="object-cover"
+          />
+        </div>
       )}
 
       {/* Tags */}

@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import Image from "next/image";
 import TransitionLink from "@/components/TransitionLink";
 import ViewTracker from "@/components/ViewTracker";
 
@@ -170,12 +171,15 @@ export default async function NewsArticlePage({
 
         {/* Featured Article Image */}
         {article.imageUrl && (
-          <div className="mb-10 rounded-2xl overflow-hidden bg-charcoal/5 border border-charcoal/10 shadow-sm">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
+          <div className="relative mb-10 rounded-2xl overflow-hidden bg-charcoal/5 border border-charcoal/10 shadow-sm aspect-16/10 sm:aspect-21/10 max-h-[540px]">
+            <Image
               src={article.imageUrl}
               alt={article.title}
-              className="w-full max-h-[540px] object-cover"
+              fill
+              priority
+              sizes="(max-width: 768px) 100vw, 768px"
+              quality={85}
+              className="object-cover"
             />
           </div>
         )}
@@ -216,11 +220,13 @@ export default async function NewsArticlePage({
                 {/* Card Thumbnail */}
                 <div className="relative aspect-[16/10] overflow-hidden bg-charcoal/5">
                   {rel.imageUrl ? (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img
+                    <Image
                       src={rel.imageUrl}
                       alt={rel.title}
-                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      fill
+                      sizes="(max-width: 768px) 100vw, 33vw"
+                      quality={75}
+                      className="object-cover transition-transform duration-500 group-hover:scale-105"
                     />
                   ) : (
                     <div className="w-full h-full bg-charcoal/5 flex items-center justify-center text-charcoal/30">

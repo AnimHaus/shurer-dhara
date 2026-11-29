@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useCallback } from "react";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import TransitionLink from "@/components/TransitionLink";
 import { motion } from "framer-motion";
@@ -74,11 +75,13 @@ function HeroCard({
         aria-label={item.title}
       />
       {item.imageUrl ? (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img
+        <Image
           src={item.imageUrl}
           alt={item.title}
-          className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+          fill
+          sizes="(max-width: 1024px) 100vw, 800px"
+          quality={80}
+          className="object-cover transition-transform duration-700 group-hover:scale-105"
         />
       ) : (
         <div className="absolute inset-0 bg-gradient-to-br from-zinc-800 to-zinc-900" />
@@ -197,12 +200,14 @@ function ArticleCard({
       />
       {/* Thumbnail */}
       {item.imageUrl ? (
-        <div className="aspect-[16/9] overflow-hidden">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
+        <div className="relative aspect-[16/9] overflow-hidden">
+          <Image
             src={item.imageUrl}
             alt={item.title}
-            className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+            fill
+            sizes="(max-width: 768px) 100vw, 33vw"
+            quality={75}
+            className="object-cover transition-transform duration-500 group-hover:scale-105"
           />
         </div>
       ) : (

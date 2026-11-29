@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import TransitionLink from "@/components/TransitionLink";
 
@@ -139,11 +140,14 @@ export default function AnnouncementPopup({ lang, initialAnnouncement }: Props) 
             {/* Cover Image or Badge Header */}
             {announcement.imageUrl ? (
               <div className="relative w-full h-52 sm:h-60 overflow-hidden bg-black/40">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
+                <Image
                   src={announcement.imageUrl}
                   alt={announcement.title}
-                  className="w-full h-full object-cover"
+                  fill
+                  priority
+                  sizes="(max-width: 640px) 100vw, 480px"
+                  quality={80}
+                  className="object-cover"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#2b2b2b] via-transparent to-black/30" />
                 <div className="absolute top-4 left-4">

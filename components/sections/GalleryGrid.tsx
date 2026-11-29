@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect, useRef, useCallback } from "react";
+import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import type { Dictionary } from "@/app/[lang]/dictionaries";
 
@@ -174,12 +175,14 @@ export default function GalleryGrid({ p }: Props) {
                 onClick={() => setLightbox(img)}
                 className="mb-4 break-inside-avoid group relative block w-full overflow-hidden rounded-sm cursor-zoom-in"
               >
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
+                <Image
                   src={img.url}
-                  alt={img.title}
-                  className="w-full object-cover transition-transform duration-700 group-hover:scale-105"
-                  loading="lazy"
+                  alt={img.title || "Gallery photo"}
+                  width={600}
+                  height={450}
+                  sizes="(max-width: 640px) 100vw, (max-width: 768px) 50vw, (max-width: 1024px) 33vw, 25vw"
+                  quality={75}
+                  className="w-full h-auto object-cover transition-transform duration-700 group-hover:scale-105"
                 />
                 {/* Hover overlay */}
                 <div className="absolute inset-0 bg-charcoal/0 group-hover:bg-charcoal/50 transition-all duration-400 flex items-end p-4">
@@ -232,11 +235,15 @@ export default function GalleryGrid({ p }: Props) {
               >
                 ×
               </button>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
+              <Image
                 src={lightbox.url}
-                alt={lightbox.title}
-                className="max-h-[75vh] max-w-full object-contain rounded-sm"
+                alt={lightbox.title || "Gallery preview"}
+                width={1400}
+                height={900}
+                sizes="90vw"
+                quality={85}
+                priority
+                className="max-h-[75vh] max-w-full w-auto h-auto object-contain rounded-sm"
               />
               {(lightbox.title || lightbox.caption) && (
                 <div className="mt-4 text-center">
