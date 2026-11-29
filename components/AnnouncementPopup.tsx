@@ -183,7 +183,7 @@ export default function AnnouncementPopup({ lang, initialAnnouncement }: Props) 
               {/* Actions */}
               <div className="flex items-center gap-3 pt-6 mt-4 border-t border-white/10">
                 <TransitionLink
-                  href={`/${lang}/news/${announcement.slug}`}
+                  href={`/${lang}/news/${announcement.slug || announcement.id}`}
                   onClick={handleRead}
                   className="flex-1 flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-[#b31b20] hover:bg-[#b31b20]/90 text-white font-semibold text-sm transition-transform active:scale-95 shadow-md"
                 >

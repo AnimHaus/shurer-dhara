@@ -49,9 +49,14 @@ async function getArticle(slug: string): Promise<NewsItem | null> {
       (process.env.NODE_ENV === "production"
         ? "https://api.shurerdhara.com"
         : "http://localhost:8000");
-    const res = await fetch(`${baseUrl}/api/news/slug/${slug}`, {
+    let res = await fetch(`${baseUrl}/api/news/slug/${slug}`, {
       next: { revalidate: 60 },
     });
+    if (!res.ok) {
+      res = await fetch(`${baseUrl}/api/news/${slug}`, {
+        next: { revalidate: 60 },
+      });
+    }
     if (!res.ok) return null;
     return res.json();
   } catch {
@@ -214,7 +219,7 @@ export default async function NewsArticlePage({
             {relatedArticles.map((rel) => (
               <TransitionLink
                 key={rel.id}
-                href={`/${lang}/news/${rel.slug}`}
+                href={`/${lang}/news/${rel.slug || rel.id}`}
                 className="group flex flex-col bg-white/50 hover:bg-white/80 border border-charcoal/10 hover:border-charcoal/20 rounded-2xl overflow-hidden transition-all duration-300 shadow-xs hover:shadow-md"
               >
                 {/* Card Thumbnail */}

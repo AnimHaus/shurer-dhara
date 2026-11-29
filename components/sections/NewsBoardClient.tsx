@@ -60,6 +60,8 @@ function HeroCard({
     onLike(item.id);
   }
 
+  const articleHref = `/${lang}/news/${item.slug || item.id}`;
+
   return (
     <motion.article
       initial={{ opacity: 0, y: 24 }}
@@ -70,7 +72,7 @@ function HeroCard({
     >
       {/* Stretched link — makes whole card clickable */}
       <TransitionLink
-        href={`/${lang}/news/${item.slug}`}
+        href={articleHref}
         className="absolute inset-0 z-0"
         aria-label={item.title}
       />
@@ -148,14 +150,15 @@ function HeroCard({
               <span>{item.likes + (liked ? 1 : 0)}</span>
             </button>
 
-            <span
+            <TransitionLink
+              href={articleHref}
               className="flex items-center gap-1 px-3.5 py-2 rounded-full text-xs font-semibold bg-white text-zinc-900 hover:bg-white/90 transition-colors"
             >
               Read article
               <svg className="w-3 h-3" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth={2}>
                 <path d="M3 8h10M9 4l4 4-4 4" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
-            </span>
+            </TransitionLink>
           </div>
         </div>
       </div>
@@ -194,7 +197,7 @@ function ArticleCard({
     >
       {/* Stretched link — makes whole card clickable */}
       <TransitionLink
-        href={`/${lang}/news/${item.slug}`}
+        href={`/${lang}/news/${item.slug || item.id}`}
         className="absolute inset-0 z-0"
         aria-label={item.title}
       />
