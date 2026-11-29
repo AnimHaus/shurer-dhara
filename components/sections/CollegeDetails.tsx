@@ -49,13 +49,6 @@ export default function CollegeDetails({ p }: { p: CollegeDict }) {
     <section className="pb-1 md:pb-32">
       {/* Label + Title */}
       <div className="px-8 md:px-24 py-20 border-t border-white/10">
-        <motion.p
-          {...fadeUp}
-          transition={{ duration: 0.6, delay: 0.05 }}
-          className="text-[10px] uppercase tracking-widest text-crimson/70 font-semibold mb-4"
-        >
-          {p.detailsLabel}
-        </motion.p>
         <motion.h2
           {...fadeUp}
           transition={{ duration: 0.8, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}

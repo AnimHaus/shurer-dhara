@@ -21,14 +21,6 @@ export default function CollegeHero({ p }: { p: CollegeDict }) {
         <div className="absolute inset-0 bg-gradient-to-t from-charcoal via-charcoal/50 to-transparent" />
 
         <div className="relative z-10 max-w-4xl">
-          <motion.p
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.1 }}
-            className="text-xs uppercase text-crimson font-semibold tracking-widest mb-5"
-          >
-            {p.heroLabel}
-          </motion.p>
           <h1 className="font-display text-5xl md:text-7xl lg:text-8xl font-bold leading-none mb-8">
             <WordReveal text={p.heroTitle} onLoad delay={0.25} />
           </h1>

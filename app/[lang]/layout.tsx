@@ -13,6 +13,7 @@ import ConsoleLogger from "@/components/ConsoleLogger";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import WhatsAppFAB from "@/components/WhatsAppFAB";
+import AnnouncementPopup from "@/components/AnnouncementPopup";
 import type { Locale } from "@/lib/locales";
 import "@/app/globals.css";
 
@@ -65,6 +66,7 @@ export default async function LangLayout({
         <LenisProvider>
           <BackgroundAudio />
           <ConsoleLogger />
+          <AnnouncementPopup lang={lang} />
           <SiteHeader
             lang={lang as Locale}
             labels={{

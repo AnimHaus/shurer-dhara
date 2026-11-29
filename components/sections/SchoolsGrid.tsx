@@ -76,7 +76,7 @@ export default function SchoolsGrid({ p }: { p: SchoolsDict }) {
               }`}
             >
               {/* Founded badge */}
-              <p className="text-[10px] uppercase text-crimson/70 tracking-[0.22em] font-semibold mb-5">
+              <p className="text-[10px] uppercase text-crimson tracking-[0.22em] font-semibold mb-5">
                 {school.founded}
               </p>
 
@@ -89,7 +89,7 @@ export default function SchoolsGrid({ p }: { p: SchoolsDict }) {
 
               {/* Tagline */}
               {tagline && (
-                <p className="text-crimson/55 text-sm italic font-light mt-2 mb-7 leading-snug">
+                <p className="text-crimson text-sm italic font-light mt-2 mb-7 leading-snug">
                   {tagline}
                 </p>
               )}
@@ -143,7 +143,7 @@ export default function SchoolsGrid({ p }: { p: SchoolsDict }) {
               )}
 
               {/* Address */}
-              <p className="text-white/20 text-[11px] mt-8 tracking-wide">
+              <p className="text-white/50 text-[11px] mt-8 tracking-wide">
                 📍 {school.address}
               </p>
             </div>

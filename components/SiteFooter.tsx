@@ -83,7 +83,7 @@ export default function SiteFooter({
               href="https://animhaus.com/"
               target="_blank"
               rel="noopener noreferrer"
-              className={`text-md md:text-xs ${textCopyright} hover:text-parchment transition-colors duration-300`}
+              className={`text-md md:text-xs ${textCopyright} ${isDark ? "hover:text-parchment" : "hover:text-charcoal"} transition-colors duration-300`}
             >
               AnimHaus
             </a>

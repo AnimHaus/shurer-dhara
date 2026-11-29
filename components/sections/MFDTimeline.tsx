@@ -23,7 +23,6 @@ export default function MFDTimeline({ p }: { p: MFDDict }) {
         viewport={{ once: true }}
         className="mb-16"
       >
-        <p className="text-xs uppercase text-crimson font-medium mb-4">{p.historyLabel}</p>
         <h2 className="font-display text-4xl md:text-5xl font-bold text-white">{p.historyTitle}</h2>
       </motion.div>
       <div className="space-y-0">

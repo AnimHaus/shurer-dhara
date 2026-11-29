@@ -67,13 +67,21 @@ export default function SiteHeader({ lang, labels }: SiteHeaderProps) {
     ...navItems.map(({ key, href }) => ({ label: labels[key], href, key })),
   ];
 
+  const isNewsPage = pathname.includes("/news/");
+
   return (
     <>
       <header
-        className={`fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-8 py-2 sm:py-4 transition-all duration-500 ease-in-out ${
-          scrolled || menuOpen
-            ? "backdrop-blur-md bg-charcoal/20"
-            : "backdrop-blur-none bg-transparent"
+        className={`fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-8 py-2 sm:py-4 transition-[background-color,border-color,box-shadow,backdrop-filter] duration-300 ease-out ${
+          menuOpen
+            ? "backdrop-blur-none bg-transparent border-b border-transparent"
+            : isNewsPage
+            ? scrolled
+              ? "backdrop-blur-md bg-parchment/90 border-b border-charcoal/10 shadow-xs"
+              : "backdrop-blur-none bg-parchment/0 border-b border-charcoal/0 shadow-none"
+            : scrolled
+            ? "backdrop-blur-md bg-charcoal/20 border-b border-transparent"
+            : "backdrop-blur-none bg-transparent border-b border-transparent"
         }`}
       >
         {/* Logo */}
@@ -83,7 +91,7 @@ export default function SiteHeader({ lang, labels }: SiteHeaderProps) {
             alt="Shurer Dhara"
             width={240}
             height={80}
-            className={`w-auto object-contain transition-all duration-500 ${scrolled ? "h-12" : "h-20"}`}
+            className={`w-auto object-contain transition-all duration-300 ${scrolled ? "h-12" : "h-20"}`}
             priority
           />
         </TransitionLink>
@@ -99,6 +107,8 @@ export default function SiteHeader({ lang, labels }: SiteHeaderProps) {
                 className={`text-xs font-semibold uppercase transition-all duration-300 ${
                   activeKey === key
                     ? "text-crimson"
+                    : isNewsPage
+                    ? "text-charcoal/80 hover:text-charcoal font-medium"
                     : "text-white opacity-55 hover:opacity-100"
                 }`}
               >
@@ -109,12 +119,12 @@ export default function SiteHeader({ lang, labels }: SiteHeaderProps) {
 
           {/* Desktop language selector */}
           <div className="hidden md:block">
-            <LanguageSelector currentLang={lang} />
+            <LanguageSelector currentLang={lang} dark={isNewsPage && !menuOpen} />
           </div>
 
           {/* Mobile language selector (left of hamburger) */}
           <div className="md:hidden">
-            <LanguageSelector currentLang={lang} />
+            <LanguageSelector currentLang={lang} dark={isNewsPage && !menuOpen} />
           </div>
 
           {/* Hamburger button — mobile only */}
@@ -125,19 +135,25 @@ export default function SiteHeader({ lang, labels }: SiteHeaderProps) {
           >
             {/* Top bar */}
             <span
-              className={`block h-px w-6 bg-white transition-all duration-400 ease-in-out origin-center ${
+              className={`block h-px w-6 ${
+                menuOpen ? "bg-white" : isNewsPage ? "bg-charcoal" : "bg-white"
+              } transition-all duration-400 ease-in-out origin-center ${
                 menuOpen ? "translate-y-[0px] rotate-45" : "-translate-y-[4px]"
               }`}
             />
             {/* Middle bar */}
             <span
-              className={`block h-px w-6 bg-white transition-all duration-300 ease-in-out ${
+              className={`block h-px w-6 ${
+                menuOpen ? "bg-white" : isNewsPage ? "bg-charcoal" : "bg-white"
+              } transition-all duration-300 ease-in-out ${
                 menuOpen ? "opacity-0 scale-x-0" : "opacity-100 scale-x-100"
               }`}
             />
             {/* Bottom bar */}
             <span
-              className={`block h-px w-6 bg-white transition-all duration-400 ease-in-out origin-center ${
+              className={`block h-px w-6 ${
+                menuOpen ? "bg-white" : isNewsPage ? "bg-charcoal" : "bg-white"
+              } transition-all duration-400 ease-in-out origin-center ${
                 menuOpen ? "-translate-y-[0px] -rotate-45" : "translate-y-[4px]"
               }`}
             />

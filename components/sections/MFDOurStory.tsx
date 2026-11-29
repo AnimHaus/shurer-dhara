@@ -14,7 +14,6 @@ export default function MFDOurStory({ p }: { p: MFDDict }) {
         viewport={{ once: true }}
         transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
       >
-        <p className="text-xs uppercase text-crimson font-medium mb-5">{p.storyLabel}</p>
         <h2 className="font-display text-4xl md:text-5xl font-bold text-white mb-6 leading-tight">
           {p.storyTitle}
         </h2>
